@@ -292,3 +292,17 @@
 @media (prefers-reduced-motion: reduce) {
   .particle, .hero-zoom { animation: none; }
 }
+
+/*
+ * iOS Safari hace zoom automático al enfocar un campo cuya letra mide < 16px.
+ * Forzamos 16px en todos los campos en pantallas chicas para evitar ese
+ * "agrandar/achicar" al tocar el buscador, filtros, login, checkout, etc.
+ * No afecta el diseño en desktop.
+ */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
