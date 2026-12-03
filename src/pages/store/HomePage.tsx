@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
-import { Search, Loader2, Package, ShieldCheck, Users, Truck, ImageIcon } from 'lucide-react'
+import { Search, Loader2, Package, ShieldCheck, Users, Truck, ImageIcon, SlidersHorizontal, ChevronDown } from 'lucide-react'
 import { useProducts } from '@/features/products/hooks/useProducts'
 import { useCategories, flattenCategories } from '@/features/categories/hooks/useCategories'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -144,6 +144,23 @@ export default function HomePage() {
     return arr
   }, [data, sortBy, popMap])
 
+  // Al bajar, colapsamos categorías/estación/ocasión para no tapar el catálogo.
+  // Vuelven solas arriba de todo; el botón "Filtros" permite reabrirlas scrolleado.
+  const [scrolled, setScrolled] = useState(false)
+  const [forceOpen, setForceOpen] = useState(false)
+  useEffect(() => {
+    const onScroll = () => {
+      const s = window.scrollY > 200
+      setScrolled(s)
+      if (!s) setForceOpen(false)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  const filtersOpen = !scrolled || forceOpen
+  const activeFilters = (categoryId ? 1 : 0) + (season ? 1 : 0) + (occasion ? 1 : 0) + (sortBy !== 'relevant' ? 1 : 0)
+
   return (
     <div className="min-h-screen">
       {/* ── Franja de marca (logo) ── */}
@@ -158,16 +175,38 @@ export default function HomePage() {
       {/* ── Buscador + categorías — barra fija bajo el header ── */}
       <div className="sticky top-16 z-20 border-b border-white/5 bg-black/95 backdrop-blur">
         <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-6">
-          {/* Buscador */}
-          <div className="relative mx-auto max-w-md">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
-            <input
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              placeholder="Buscar tu perfume…"
-              className="w-full rounded-full bg-white/[0.06] py-2.5 pl-11 pr-4 text-sm text-white ring-1 ring-white/15 placeholder:text-neutral-500 transition-all focus:outline-none focus:ring-white/35"
-            />
+          {/* Buscador + botón Filtros (aparece al scrollear) */}
+          <div className="mx-auto flex max-w-md items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <input
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                placeholder="Buscar tu perfume…"
+                className="w-full rounded-full bg-white/[0.06] py-2.5 pl-11 pr-4 text-sm text-white ring-1 ring-white/15 placeholder:text-neutral-500 transition-all focus:outline-none focus:ring-white/35"
+              />
+            </div>
+            {scrolled && (
+              <button
+                onClick={() => setForceOpen(v => !v)}
+                aria-expanded={filtersOpen}
+                className={cn(
+                  'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-medium ring-1 transition-all',
+                  filtersOpen || activeFilters > 0 ? 'bg-white text-black ring-white' : 'text-neutral-300 ring-white/15 hover:text-white hover:ring-white/40',
+                )}
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+                {activeFilters > 0 && (
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white">{activeFilters}</span>
+                )}
+                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', filtersOpen && 'rotate-180')} />
+              </button>
+            )}
           </div>
+
+          {/* Filtros colapsables (categorías, estación, ocasión, orden) */}
+          <div className={cn('grid transition-all duration-300 ease-out', filtersOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}>
+            <div className="min-h-0 overflow-hidden">
 
           {/* Categorías — scroll horizontal en mobile, centradas en desktop */}
           <div className="mt-3 flex gap-2 overflow-x-auto py-1 sm:flex-wrap sm:justify-center sm:overflow-visible">
@@ -241,6 +280,9 @@ export default function HomePage() {
               <option value="price_asc">Precio: menor a mayor</option>
               <option value="price_desc">Precio: mayor a menor</option>
             </select>
+          </div>
+
+            </div>
           </div>
         </div>
       </div>
