@@ -303,6 +303,8 @@
   input,
   select,
   textarea {
-    font-size: 16px;
+    /* !important para ganarle a las clases de Tailwind (text-sm, etc.),
+       que tienen más prioridad que un selector por elemento. */
+    font-size: 16px !important;
   }
 }
