@@ -144,21 +144,9 @@ export default function HomePage() {
     return arr
   }, [data, sortBy, popMap])
 
-  // Al bajar, colapsamos categorías/estación/ocasión para no tapar el catálogo.
-  // Vuelven solas arriba de todo; el botón "Filtros" permite reabrirlas scrolleado.
-  const [scrolled, setScrolled] = useState(false)
-  const [forceOpen, setForceOpen] = useState(false)
-  useEffect(() => {
-    const onScroll = () => {
-      const s = window.scrollY > 200
-      setScrolled(s)
-      if (!s) setForceOpen(false)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-  const filtersOpen = !scrolled || forceOpen
+  // Filtros (categorías/estación/ocasión/orden) cerrados por defecto para no
+  // tapar el catálogo; se abren con el botón "Filtros".
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const activeFilters = (categoryId ? 1 : 0) + (season ? 1 : 0) + (occasion ? 1 : 0) + (sortBy !== 'relevant' ? 1 : 0)
 
   return (
@@ -186,22 +174,20 @@ export default function HomePage() {
                 className="w-full rounded-full bg-white/[0.06] py-2.5 pl-11 pr-4 text-sm text-white ring-1 ring-white/15 placeholder:text-neutral-500 transition-all focus:outline-none focus:ring-white/35"
               />
             </div>
-            {scrolled && (
-              <button
-                onClick={() => setForceOpen(v => !v)}
-                aria-expanded={filtersOpen}
-                className={cn(
-                  'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-medium ring-1 transition-all',
-                  filtersOpen || activeFilters > 0 ? 'bg-white text-black ring-white' : 'text-neutral-300 ring-white/15 hover:text-white hover:ring-white/40',
-                )}
-              >
-                <SlidersHorizontal className="h-4 w-4" />
-                {activeFilters > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white">{activeFilters}</span>
-                )}
-                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', filtersOpen && 'rotate-180')} />
-              </button>
-            )}
+            <button
+              onClick={() => setFiltersOpen(v => !v)}
+              aria-expanded={filtersOpen}
+              className={cn(
+                'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-medium ring-1 transition-all',
+                filtersOpen || activeFilters > 0 ? 'bg-white text-black ring-white' : 'text-neutral-300 ring-white/15 hover:text-white hover:ring-white/40',
+              )}
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              {activeFilters > 0 && (
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white">{activeFilters}</span>
+              )}
+              <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', filtersOpen && 'rotate-180')} />
+            </button>
           </div>
 
           {/* Filtros colapsables (categorías, estación, ocasión, orden) */}
