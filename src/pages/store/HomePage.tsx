@@ -163,10 +163,10 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
             {tag ? (
               <Link
                 to="/"
-                className="mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:ring-white/40"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 <ArrowLeft className="h-4 w-4" />
-                Volver a la tienda
+                Masculinos
               </Link>
             ) : (
               <Link
@@ -295,7 +295,7 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
       </div>
 
       {/* ── Combos ── */}
-      {!search && !categoryId && !season && !occasion && <ComboSection />}
+      {!tag && !search && !categoryId && !season && !occasion && <ComboSection />}
 
       {/* ── Catálogo comprable ── */}
       <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6">
