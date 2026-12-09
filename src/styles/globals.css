@@ -308,3 +308,16 @@
     font-size: 16px !important;
   }
 }
+
+/*
+ * Tema invertido (apartado Femeninos): el MISMO diseño de la tienda pero en
+ * claro. Se invierte toda la página y se des-invierten las fotos (no los logos
+ * .svg) para que se vean normales. hue-rotate conserva aproximadamente los tonos.
+ */
+.theme-invert {
+  filter: invert(1) hue-rotate(180deg);
+}
+.theme-invert img:not([src$=".svg"]),
+.theme-invert video {
+  filter: invert(1) hue-rotate(180deg);
+}

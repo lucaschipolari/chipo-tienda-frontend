@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Search, Loader2, Package, ShieldCheck, Users, Truck, ImageIcon, SlidersHorizontal, ChevronDown, Flower2 } from 'lucide-react'
+import { Search, Loader2, Package, ShieldCheck, Users, Truck, ImageIcon, SlidersHorizontal, ChevronDown, Flower2, ArrowLeft } from 'lucide-react'
 import { useProducts } from '@/features/products/hooks/useProducts'
 import { useCategories, flattenCategories } from '@/features/categories/hooks/useCategories'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -90,7 +90,7 @@ function TrustSection() {
  * chips de categorías reales + catálogo comprable, todo en la misma pantalla.
  */
 
-export default function HomePage() {
+export default function HomePage({ tag }: { tag?: string } = {}) {
   const [search, setSearch] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [season, setSeason] = useState('')
@@ -112,6 +112,7 @@ export default function HomePage() {
     search: debounced.trim() || undefined,
     season: season || undefined,
     occasion: occasion || undefined,
+    tag: tag || undefined,
     status: 'Published',
   })
 
@@ -159,13 +160,23 @@ export default function HomePage() {
             <img src="/chipo-logo.svg" alt="Chipo · Fragancias" className="mx-auto h-10 w-auto sm:h-12" />
           </Reveal>
           <Reveal delay={80}>
-            <Link
-              to="/femeninos"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <Flower2 className="h-4 w-4" />
-              Femeninos
-            </Link>
+            {tag ? (
+              <Link
+                to="/"
+                className="mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:ring-white/40"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Volver a la tienda
+              </Link>
+            ) : (
+              <Link
+                to="/femeninos"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <Flower2 className="h-4 w-4" />
+                Femeninos
+              </Link>
+            )}
           </Reveal>
         </div>
       </section>
