@@ -293,8 +293,9 @@ export function ProductQuickView() {
 
   return createPortal(
     <div className={cn('fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4', light && 'theme-invert')}>
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-in" onClick={close} />
+      {/* Overlay — en femeninos el modal va invertido, así que usamos bg-white/70
+          que tras la inversión queda como un dim oscuro (si no, aclararía el fondo). */}
+      <div className={cn('absolute inset-0 backdrop-blur-sm animate-fade-in', light ? 'bg-white/70' : 'bg-black/70')} onClick={close} />
 
       {/* Panel — bottom-sheet en mobile, centrado en desktop */}
       <div className="relative z-10 flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-[#101010] ring-1 ring-white/10 animate-slide-up sm:max-h-[88vh] sm:rounded-3xl">
