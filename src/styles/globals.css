@@ -319,5 +319,7 @@
 }
 .theme-invert img:not([src$=".svg"]),
 .theme-invert video {
-  filter: invert(1) hue-rotate(180deg);
+  /* !important para que el brightness/blur de Tailwind en hover no pise la
+     des-inversión y la foto no se vea en negativo al pasar el mouse. */
+  filter: invert(1) hue-rotate(180deg) !important;
 }
