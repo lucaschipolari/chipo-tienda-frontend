@@ -64,6 +64,7 @@ const SettingsPage        = lazy(() => import('@/pages/admin/DashboardPage'))
 // ─── Lazy pages — Store ───────────────────────────────────────────────────────
 
 const HomePage         = lazy(() => import('@/pages/store/HomePage'))
+const FemeninosPage    = lazy(() => import('@/pages/store/FemeninosPage'))
 const CartPage         = lazy(() => import('@/pages/store/CartPage'))
 const CheckoutPage     = lazy(() => import('@/pages/store/CheckoutPage'))
 const AccountPage      = lazy(() => import('@/pages/store/AccountPage'))
@@ -166,6 +167,7 @@ export const router = createBrowserRouter([
     children: [
       // Catálogo (= home). El detalle de producto es un modal vía ?p=<id>.
       { path: '/',          element: withSuspense(HomePage) },
+      { path: '/femeninos', element: withSuspense(FemeninosPage) },
       { path: '/cart',      element: withSuspense(CartPage) },
       { path: '/checkout',  element: withSuspense(CheckoutPage) },
 

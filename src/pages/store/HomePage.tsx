@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
-import { Search, Loader2, Package, ShieldCheck, Users, Truck, ImageIcon, SlidersHorizontal, ChevronDown } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Search, Loader2, Package, ShieldCheck, Users, Truck, ImageIcon, SlidersHorizontal, ChevronDown, Flower2 } from 'lucide-react'
 import { useProducts } from '@/features/products/hooks/useProducts'
 import { useCategories, flattenCategories } from '@/features/categories/hooks/useCategories'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -151,11 +152,20 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
-      {/* ── Franja de marca (logo) ── */}
+      {/* ── Franja de marca (logo) + acceso a Femeninos ── */}
       <section className="border-b border-white/5 bg-black">
         <div className="mx-auto max-w-3xl px-4 py-5 text-center sm:px-6 sm:py-6">
           <Reveal>
             <img src="/chipo-logo.svg" alt="Chipo · Fragancias" className="mx-auto h-10 w-auto sm:h-12" />
+          </Reveal>
+          <Reveal delay={80}>
+            <Link
+              to="/femeninos"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <Flower2 className="h-4 w-4" />
+              Femeninos
+            </Link>
           </Reveal>
         </div>
       </section>

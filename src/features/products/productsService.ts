@@ -20,6 +20,7 @@ export interface GetProductsParams {
   status?: ProductStatus | ''
   season?: string
   occasion?: string
+  tag?: string
 }
 
 export const productsService = {

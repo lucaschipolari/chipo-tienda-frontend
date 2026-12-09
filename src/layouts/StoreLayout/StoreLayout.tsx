@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { StoreHeader } from './StoreHeader'
 import { Marquee } from '@/components/store/Marquee'
 import { StoreFooter } from './StoreFooter'
@@ -12,10 +12,11 @@ import { ProductQuickView } from '@/components/store/ProductQuickView'
  * Estructura: [Header sticky] [<Outlet />] [Footer] + CartDrawer (portal)
  */
 export function StoreLayout() {
+  const light = useLocation().pathname === '/femeninos'
   return (
-    <div className="flex flex-col min-h-screen bg-black text-white">
+    <div className={light ? 'flex flex-col min-h-screen bg-white text-neutral-900' : 'flex flex-col min-h-screen bg-black text-white'}>
       <StoreHeader />
-      <Marquee />
+      {!light && <Marquee />}
       <main className="flex-1">
         <Outlet />
       </main>

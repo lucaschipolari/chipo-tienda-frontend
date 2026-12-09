@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Heart, ShoppingCart, User, LogOut, ShoppingBag, ChevronDown, LayoutDashboard, Plus } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 import { cn } from '@/utils/helpers/cn'
@@ -108,17 +108,24 @@ export function StoreHeader() {
   const cartItemCount = useCartStore(selectCartItemCount)
   const openCartDrawer = useUiStore((s) => s.openCartDrawer)
 
+  // Tema claro invertido en el apartado Femeninos.
+  const light = useLocation().pathname === '/femeninos'
+  const iconBtn = cn(
+    'p-2 rounded-xl transition-colors',
+    light ? 'text-neutral-600 hover:text-black hover:bg-black/5' : 'text-neutral-500 hover:text-white hover:bg-obsidian-800',
+  )
+
   return (
     <header
-      className="sticky top-0 z-navbar border-b border-neutral-800"
-      style={{ background: 'rgba(10,10,10,0.95)', backdropFilter: 'blur(12px)' }}
+      className={cn('sticky top-0 z-navbar border-b', light ? 'border-black/10' : 'border-neutral-800')}
+      style={{ background: light ? 'rgba(255,255,255,0.95)' : 'rgba(10,10,10,0.95)', backdropFilter: 'blur(12px)' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center h-16">
 
           {/* ── Logo ── */}
           <Link to="/" className="shrink-0 select-none">
-            <img src="/chipo-logo.svg" alt="Chipo" className="h-9 w-auto" />
+            <img src="/chipo-logo.svg" alt="Chipo" className={cn('h-9 w-auto', light && 'invert')} />
           </Link>
 
           {/* ── Acciones ── */}
@@ -153,7 +160,7 @@ export function StoreHeader() {
 
             <Link
               to={isAuthenticated ? '/account/favorites' : '/login'}
-              className="p-2 rounded-xl text-neutral-500 hover:text-white hover:bg-obsidian-800 transition-colors"
+              className={iconBtn}
               aria-label="Favoritos"
             >
               <Heart className="h-5 w-5" />
@@ -161,12 +168,15 @@ export function StoreHeader() {
 
             <button
               onClick={openCartDrawer}
-              className="relative p-2 rounded-xl text-neutral-500 hover:text-white hover:bg-obsidian-800 transition-colors"
+              className={cn('relative', iconBtn)}
               aria-label={`Carrito (${cartItemCount} items)`}
             >
               <ShoppingCart className="h-5 w-5" />
               {cartItemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 h-4 w-4 bg-white text-black text-[10px] font-bold rounded-full flex items-center justify-center">
+                <span className={cn(
+                  'absolute -top-0.5 -right-0.5 h-4 w-4 text-[10px] font-bold rounded-full flex items-center justify-center',
+                  light ? 'bg-black text-white' : 'bg-white text-black',
+                )}>
                   {cartItemCount > 9 ? '9+' : cartItemCount}
                 </span>
               )}
@@ -177,7 +187,7 @@ export function StoreHeader() {
             ) : (
               <Link
                 to="/login"
-                className="p-2 rounded-xl text-neutral-500 hover:text-white hover:bg-obsidian-800 transition-colors"
+                className={iconBtn}
                 aria-label="Iniciar sesión"
               >
                 <User className="h-5 w-5" />
