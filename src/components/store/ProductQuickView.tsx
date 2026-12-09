@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useLocation } from 'react-router-dom'
 import {
   X, ShoppingBag, Heart, Package, Minus, Plus, CheckCircle2, Loader2,
 } from 'lucide-react'
@@ -268,6 +268,8 @@ function Content({ productId, onClose }: { productId: string; onClose: () => voi
 export function ProductQuickView() {
   const [params, setParams] = useSearchParams()
   const openId = params.get('p')
+  // En el apartado Femeninos el modal también va en tema claro (invertido).
+  const light = useLocation().pathname === '/femeninos'
 
   function close() {
     const next = new URLSearchParams(params)
@@ -290,7 +292,7 @@ export function ProductQuickView() {
   if (!openId) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+    <div className={cn('fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4', light && 'theme-invert')}>
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-in" onClick={close} />
 
