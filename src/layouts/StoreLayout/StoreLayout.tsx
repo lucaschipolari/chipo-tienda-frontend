@@ -6,6 +6,7 @@ import { CartDrawer } from '@/features/cart/CartDrawer'
 import { FloatingCartBar } from '@/features/cart/FloatingCartBar'
 import { ProductQuickView } from '@/components/store/ProductQuickView'
 import { FloatingAdvisor } from '@/components/store/FloatingAdvisor'
+import { SalesProofToast } from '@/components/store/SalesProofToast'
 
 /**
  * StoreLayout — Shell de la tienda online pública.
@@ -34,6 +35,9 @@ export function StoreLayout() {
 
       {/* Asesor flotante → WhatsApp */}
       <FloatingAdvisor />
+
+      {/* Prueba social: ventas recientes */}
+      <SalesProofToast />
     </div>
   )
 }
