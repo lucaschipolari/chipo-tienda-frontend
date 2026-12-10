@@ -7,6 +7,7 @@ export interface RecentSale {
   productName: string
   imageUrl: string
   soldAt: string // ISO UTC
+  buyer: string // inicial anonimizada, ej. "M."
 }
 
 export function useRecentSales(take = 20) {

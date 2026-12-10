@@ -85,7 +85,7 @@ export function SalesProofToast() {
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-[11px] text-neutral-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="truncate">Alguien compró</span>
+            <span className="truncate">{s.buyer} compró</span>
           </p>
           <p className="truncate text-sm font-semibold leading-tight text-white">{s.productName}</p>
           <div className="mt-1 flex items-center justify-between gap-2">
