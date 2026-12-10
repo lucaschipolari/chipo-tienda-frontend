@@ -1,9 +1,6 @@
 import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import { X, Sparkles, Gift, Droplet, Truck, ChevronRight, MessageCircle } from 'lucide-react'
 import { cn } from '@/utils/helpers/cn'
-import { useCartStore, selectCartItemCount } from '@/store/cartStore'
-import { useUiStore } from '@/store/uiStore'
 
 /**
  * FloatingAdvisor — botón flotante de contacto directo por WhatsApp,
@@ -33,20 +30,13 @@ export function FloatingAdvisor() {
   const [open, setOpen] = useState(false)
   const [message, setMessage] = useState('')
 
-  // Sube el botón cuando la barra "Ver pedido" está visible (mismo criterio que FloatingCartBar)
-  const count = useCartStore(selectCartItemCount)
-  const cartDrawerOpen = useUiStore(s => s.cartDrawerOpen)
-  const { pathname } = useLocation()
-  const cartBarVisible = count > 0 && !cartDrawerOpen && !pathname.startsWith('/checkout')
-  const bottomCls = cartBarVisible ? 'bottom-24' : 'bottom-4'
-
   const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent((message || 'Hola Chipo! Tengo una consulta.').trim())}`
 
   return (
     <>
       {/* ── Botón flotante ── */}
       {!open && (
-        <div className={cn('fixed right-4 z-40 flex items-center gap-2.5 transition-all', bottomCls)}>
+        <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5">
           <span className="hidden select-none rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 shadow-md sm:block">
             ¿Te ayudo a elegir?
           </span>
@@ -63,7 +53,7 @@ export function FloatingAdvisor() {
 
       {/* ── Panel ── */}
       {open && (
-        <div className={cn('fixed right-4 z-50 w-[min(92vw,350px)] overflow-hidden rounded-3xl bg-white shadow-[0_25px_70px_-15px_rgba(0,0,0,0.45)] ring-1 ring-black/5', bottomCls)}>
+        <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,350px)] overflow-hidden rounded-3xl bg-white shadow-[0_25px_70px_-15px_rgba(0,0,0,0.45)] ring-1 ring-black/5">
           {/* Header negro, marca Chipo */}
           <div className="relative bg-neutral-950 px-5 pb-5 pt-4 text-white">
             <button

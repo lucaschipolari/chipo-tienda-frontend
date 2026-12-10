@@ -20,7 +20,7 @@ export function FloatingCartBar() {
   if (hidden) return null
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[max(1rem,env(safe-area-inset-bottom))] pl-4 pr-[4.75rem]">
       <button
         onClick={openCartDrawer}
         className="pointer-events-auto mx-auto flex w-full max-w-md items-center justify-between gap-3 rounded-full bg-white px-5 py-3.5 text-black shadow-[0_12px_40px_-8px_rgba(0,0,0,0.7)] ring-1 ring-black/5 transition-transform duration-300 hover:scale-[1.02] active:scale-[0.99] animate-slide-up"
