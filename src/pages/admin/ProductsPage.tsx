@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import {
   Plus, Search, Edit2, Eye,
   Package, TrendingUp, AlertTriangle, ChevronDown, X, Loader2,
-  CheckCircle2, XCircle, Clock, Trash2, ImageDown, LayoutGrid, List as ListIcon, Upload,
+  CheckCircle2, XCircle, Clock, Trash2, ImageDown, LayoutGrid, List as ListIcon, Upload, Lock,
 } from 'lucide-react'
 import { useForm, Controller, useFieldArray } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -1033,8 +1033,9 @@ function VariantEditRow({
           <input {...form.register('compareAtPrice')} type="number" step="0.01" className={inputCls} placeholder="Descuento" />
         </div>
         <div>
-          <label className={labelCls}>Costo</label>
-          <input {...form.register('cost')} type="number" step="0.01" className={inputCls} placeholder="Costo" />
+          <label className={cn(labelCls, 'flex items-center gap-1')}>Costo <Lock className="h-3 w-3 text-neutral-500" /></label>
+          <input {...form.register('cost')} type="number" step="0.01" readOnly tabIndex={-1}
+            className={cn(inputCls, 'cursor-not-allowed bg-neutral-900/60 text-neutral-400')} placeholder="—" />
         </div>
         <div>
           <label className={labelCls}>Moneda</label>
@@ -1047,6 +1048,9 @@ function VariantEditRow({
           <label className={labelCls}>Stock mín.</label>
           <input {...form.register('minStockThreshold')} type="number" className={inputCls} />
         </div>
+        <p className="col-span-2 -mt-1 flex items-center gap-1 text-[11px] text-neutral-500 sm:col-span-5">
+          <Lock className="h-3 w-3 shrink-0" /> El costo se gestiona aparte — no se edita desde acá.
+        </p>
         <div className="col-span-2 flex justify-end sm:col-span-5">
           <button type="submit" disabled={isSaving}
             className="px-4 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black text-xs font-semibold disabled:opacity-60 transition-colors">
