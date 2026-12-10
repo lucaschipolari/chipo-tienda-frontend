@@ -95,6 +95,7 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
   const [categoryId, setCategoryId] = useState('')
   const [season, setSeason] = useState('')
   const [occasion, setOccasion] = useState('')
+  const [inStock, setInStock] = useState(false)
   const [sortBy, setSortBy] = useState('relevant')
   const [visible, setVisible] = useState(24)   // cuántos productos se muestran (botón "Ver más")
   const debounced = useDebounce(search, 300)
@@ -119,7 +120,7 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
   })
 
   // Reiniciar la cantidad visible cuando cambian los filtros/orden
-  useEffect(() => { setVisible(24) }, [debounced, categoryId, season, occasion, sortBy])
+  useEffect(() => { setVisible(24) }, [debounced, categoryId, season, occasion, inStock, sortBy])
 
   // Registrar búsquedas (una vez por término, cuando llegan resultados)
   const lastTracked = useRef<string>('')
@@ -140,18 +141,19 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
   const popMap = useMemo(() => new Map((popular ?? []).map(p => [p.productId, p.views])), [popular])
 
   const products = useMemo(() => {
-    const arr = [...(data?.items ?? [])]
+    let arr = [...(data?.items ?? [])]
+    if (inStock) arr = arr.filter(p => p.totalStock > 0)
     if (sortBy === 'name')       arr.sort((a, b) => a.name.localeCompare(b.name, 'es'))
     else if (sortBy === 'price_asc')  arr.sort((a, b) => a.basePrice - b.basePrice)
     else if (sortBy === 'price_desc') arr.sort((a, b) => b.basePrice - a.basePrice)
     else /* relevant */ arr.sort((a, b) => (popMap.get(b.id) ?? 0) - (popMap.get(a.id) ?? 0))
     return arr
-  }, [data, sortBy, popMap])
+  }, [data, sortBy, popMap, inStock])
 
   // Filtros (categorías/estación/ocasión/orden) cerrados por defecto para no
   // tapar el catálogo; se abren con el botón "Filtros".
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const activeFilters = (categoryId ? 1 : 0) + (season ? 1 : 0) + (occasion ? 1 : 0) + (sortBy !== 'relevant' ? 1 : 0)
+  const activeFilters = (categoryId ? 1 : 0) + (season ? 1 : 0) + (occasion ? 1 : 0) + (inStock ? 1 : 0) + (sortBy !== 'relevant' ? 1 : 0)
 
   return (
     <div className="min-h-screen">
@@ -274,6 +276,19 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
                 </button>
               ))}
             </div>
+            <div className="flex items-center gap-1.5 py-1">
+              <span className="shrink-0 text-[10px] uppercase tracking-[0.2em] text-neutral-600">Stock</span>
+              <button
+                onClick={() => setInStock(v => !v)}
+                aria-pressed={inStock}
+                className={cn(
+                  'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-medium ring-1 transition-all',
+                  inStock ? 'bg-emerald-500 text-black ring-emerald-500' : 'text-neutral-400 ring-white/15 hover:text-white hover:ring-white/40',
+                )}
+              >
+                ✓ En stock
+              </button>
+            </div>
           </div>
 
           {/* Ordenar */}
@@ -297,7 +312,7 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
       </div>
 
       {/* ── Combos ── */}
-      {!tag && !search && !categoryId && !season && !occasion && <ComboSection />}
+      {!tag && !search && !categoryId && !season && !occasion && !inStock && <ComboSection />}
 
       {/* ── Catálogo comprable ── */}
       <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -317,9 +332,9 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
             <Package className="mb-4 h-12 w-12 text-neutral-700" />
             <p className="text-lg font-medium text-white">No encontramos esa fragancia</p>
             <p className="mt-1 text-sm text-neutral-500">Probá con otra búsqueda o mirá toda la colección.</p>
-            {(search || categoryId || season || occasion) && (
+            {(search || categoryId || season || occasion || inStock) && (
               <button
-                onClick={() => { setSearch(''); setCategoryId(''); setSeason(''); setOccasion('') }}
+                onClick={() => { setSearch(''); setCategoryId(''); setSeason(''); setOccasion(''); setInStock(false) }}
                 className="mt-6 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-200"
               >
                 Ver todo
