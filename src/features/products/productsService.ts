@@ -21,6 +21,7 @@ export interface GetProductsParams {
   season?: string
   occasion?: string
   tag?: string
+  excludeTag?: string
 }
 
 export const productsService = {

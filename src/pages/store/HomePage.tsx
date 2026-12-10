@@ -113,6 +113,8 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
     season: season || undefined,
     occasion: occasion || undefined,
     tag: tag || undefined,
+    // En la vista Masculinos (sin tag) excluimos los femeninos; en Femeninos ya filtra por tag.
+    excludeTag: tag ? undefined : 'femenino',
     status: 'Published',
   })
 

@@ -62,7 +62,7 @@ export function SalesProofToast() {
   return (
     <div
       className={cn(
-        'fixed left-4 bottom-24 z-40 w-[min(86vw,320px)] sm:bottom-4 transition-all duration-500 ease-out',
+        'fixed left-4 bottom-24 z-40 w-[min(86vw,320px)] xl:bottom-4 transition-all duration-500 ease-out',
         visible ? 'translate-x-0 opacity-100' : '-translate-x-[130%] opacity-0 pointer-events-none',
       )}
     >
