@@ -110,7 +110,7 @@ export function NewArrivalsHero() {
               type="button"
               aria-label="Anterior"
               onClick={(e) => { e.preventDefault(); go(-1) }}
-              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-black/60 sm:left-5"
+              className="absolute left-0.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-colors hover:text-white sm:left-5 sm:h-10 sm:w-10 sm:bg-black/35 sm:text-white sm:ring-1 sm:ring-white/20 sm:backdrop-blur sm:drop-shadow-none sm:hover:bg-black/60"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -118,7 +118,7 @@ export function NewArrivalsHero() {
               type="button"
               aria-label="Siguiente"
               onClick={(e) => { e.preventDefault(); go(1) }}
-              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-black/60 sm:right-5"
+              className="absolute right-0.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-colors hover:text-white sm:right-5 sm:h-10 sm:w-10 sm:bg-black/35 sm:text-white sm:ring-1 sm:ring-white/20 sm:backdrop-blur sm:drop-shadow-none sm:hover:bg-black/60"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
