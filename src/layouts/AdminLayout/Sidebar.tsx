@@ -3,7 +3,7 @@ import {
   LayoutDashboard, Package, Tag, Warehouse, ArrowLeftRight,
   ShoppingCart, Truck, Users, DollarSign, BarChart2,
   Percent, Ticket, Settings, ChevronLeft, Menu, CreditCard,
-  ClipboardList, Building2, UserCheck, Activity, Boxes, TrendingUp, Calculator,
+  ClipboardList, Building2, UserCheck, Activity, Boxes, TrendingUp, Calculator, Sparkles,
 } from 'lucide-react'
 import { cn } from '@/utils/helpers/cn'
 import { useUiStore } from '@/store/uiStore'
@@ -42,6 +42,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Productos',   href: '/admin/products',            icon: Package },
       { label: 'Combos',      href: '/admin/combos',              icon: Boxes },
+      { label: 'Nuevos ingresos', href: '/admin/new-arrivals',   icon: Sparkles },
       { label: 'Categorías',  href: '/admin/categories',          icon: Tag },
     ],
   },

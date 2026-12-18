@@ -55,6 +55,7 @@ const ProfitabilityPage   = lazy(() => import('@/pages/admin/ProfitabilityPage')
 const PricingCalculatorPage = lazy(() => import('@/pages/admin/PricingCalculatorPage'))
 const AnalyticsPage       = lazy(() => import('@/pages/admin/AnalyticsPage'))
 const CombosPage          = lazy(() => import('@/pages/admin/CombosPage'))
+const NewArrivalsAdminPage = lazy(() => import('@/pages/admin/NewArrivalsAdminPage'))
 const ReportsPage         = lazy(() => import('@/pages/admin/ReportsPage'))
 const DiscountsPage       = lazy(() => import('@/pages/admin/DiscountsPage'))
 const PromotionsPage      = lazy(() => import('@/pages/admin/PromotionsPage'))
@@ -111,6 +112,7 @@ export const router = createBrowserRouter([
               // Catálogo
               { path: '/admin/products',            element: withSuspense(ProductsPage) },
               { path: '/admin/combos',              element: withSuspense(CombosPage) },
+              { path: '/admin/new-arrivals',        element: withSuspense(NewArrivalsAdminPage) },
               { path: '/admin/products/:id',         element: withSuspense(ProductsPage) },
               { path: '/admin/categories',           element: withSuspense(CategoriesPage) },
               { path: '/admin/inventory',            element: withSuspense(InventoryPage) },
