@@ -14,7 +14,8 @@ import { cn } from '@/utils/helpers/cn'
 function CartItemRow({
   item,
   onRemove,
-  onUpdateQty,
+  onDecrement,
+  onIncrement,
 }: {
   item: {
     productId: string
@@ -28,7 +29,8 @@ function CartItemRow({
     maxStock?: number
   }
   onRemove: (variantId: string) => void
-  onUpdateQty: (variantId: string, qty: number) => void
+  onDecrement: (variantId: string) => void
+  onIncrement: (variantId: string) => void
 }) {
   return (
     <div className="flex gap-3 py-4 border-b border-neutral-800/60 last:border-0 group">
@@ -64,7 +66,7 @@ function CartItemRow({
           {/* Qty controls */}
           <div className="flex items-center gap-1">
             <button
-              onClick={() => onUpdateQty(item.variantId, item.quantity - 1)}
+              onClick={() => onDecrement(item.variantId)}
               className="h-6 w-6 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-neutral-400 hover:text-white flex items-center justify-center transition-colors"
               aria-label="Disminuir cantidad"
             >
@@ -74,7 +76,7 @@ function CartItemRow({
               {item.quantity}
             </span>
             <button
-              onClick={() => onUpdateQty(item.variantId, item.quantity + 1)}
+              onClick={() => onIncrement(item.variantId)}
               disabled={item.maxStock !== undefined && item.quantity >= item.maxStock}
               className="h-6 w-6 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-neutral-400 hover:text-white flex items-center justify-center transition-colors"
               aria-label="Aumentar cantidad"
@@ -180,7 +182,7 @@ export function CartDrawer() {
   const items = useCartStore(selectCartItems)
   const totals = useCartStore(selectCartTotals)
   const couponCode = useCartStore((s) => s.couponCode)
-  const { removeItem, updateQuantity, clearCart } = useCartStore()
+  const { removeItem, decrementItem, incrementItem, clearCart } = useCartStore()
   const [copied, setCopied] = useState(false)
 
   const isEmpty = items.length === 0
@@ -302,7 +304,8 @@ export function CartDrawer() {
                 key={item.variantId}
                 item={item}
                 onRemove={removeItem}
-                onUpdateQty={updateQuantity}
+                onDecrement={decrementItem}
+                onIncrement={incrementItem}
               />
             ))}
           </div>

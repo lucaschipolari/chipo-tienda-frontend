@@ -43,6 +43,10 @@ interface CartActions {
   addItem: (item: Omit<CartItem, 'quantity'> & { quantity?: number }) => void
   removeItem: (variantId: string) => void
   updateQuantity: (variantId: string, quantity: number) => void
+  /** Baja 1 la cantidad (o elimina si llega a 0), leyendo el estado actual. */
+  decrementItem: (variantId: string) => void
+  /** Sube 1 la cantidad, respetando el stock, leyendo el estado actual. */
+  incrementItem: (variantId: string) => void
   applyCoupon: (code: string, discount: number) => void
   removeCoupon: () => void
   clearCart: () => void
@@ -169,6 +173,20 @@ export const useCartStore = create<CartStore>()(
             false,
             'cart/updateQuantity',
           )
+        },
+
+        decrementItem: (variantId) => {
+          const current = get().items.find((i) => i.variantId === variantId)
+          if (!current) return
+          // Lee la cantidad actual del store (no una capturada en el render),
+          // así los clics rápidos no se pisan entre sí.
+          get().updateQuantity(variantId, current.quantity - 1)
+        },
+
+        incrementItem: (variantId) => {
+          const current = get().items.find((i) => i.variantId === variantId)
+          if (!current) return
+          get().updateQuantity(variantId, current.quantity + 1)
         },
 
         applyCoupon: (code, discount) => {
