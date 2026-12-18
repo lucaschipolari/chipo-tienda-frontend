@@ -8,6 +8,7 @@ import { cn } from '@/utils/helpers/cn'
 import { ProductCard } from '@/components/store/ProductCard'
 import { Reveal } from '@/components/store/Reveal'
 import { ComboSection } from '@/components/store/ComboSection'
+import { NewArrivalsHero } from '@/components/store/NewArrivalsHero'
 import { track, analyticsService } from '@/features/analytics/analyticsService'
 import { useQuery } from '@tanstack/react-query'
 
@@ -184,6 +185,9 @@ export default function HomePage({ tag }: { tag?: string } = {}) {
           </Reveal>
         </div>
       </section>
+
+      {/* ── Nuevos ingresos (banner destacado) ── */}
+      {!tag && <NewArrivalsHero />}
 
       {/* ── Buscador + categorías — barra fija bajo el header ── */}
       <div className="sticky top-16 z-20 border-b border-white/5 bg-black/95 backdrop-blur">
