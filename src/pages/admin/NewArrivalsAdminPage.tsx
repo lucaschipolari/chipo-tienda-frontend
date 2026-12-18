@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { Plus, Pencil, Trash2, X, Loader2, Power, ImagePlus, Search, Sparkles, GripVertical } from 'lucide-react'
+import { Plus, Pencil, Trash2, X, Loader2, Power, ImagePlus, Search, Sparkles, ChevronUp, ChevronDown } from 'lucide-react'
 import { toast } from 'sonner'
 import { newArrivalsService, type NewArrival, type NewArrivalInput } from '@/features/newArrivals/newArrivalsService'
 import { useProducts, useProduct } from '@/features/products/hooks/useProducts'
@@ -60,6 +60,11 @@ export default function NewArrivalsAdminPage() {
     queryKey: ['admin-new-arrivals'],
     queryFn: () => newArrivalsService.getAll(),
   })
+  const { data: enabledData } = useQuery({
+    queryKey: ['new-arrivals', 'enabled'],
+    queryFn: () => newArrivalsService.getEnabled(),
+  })
+  const enabled = enabledData?.enabled ?? true
 
   const [editing, setEditing] = useState<NewArrival | null>(null)
   const [draft, setDraft] = useState<NewArrivalInput | null>(null)
@@ -83,6 +88,34 @@ export default function NewArrivalsAdminPage() {
   const delMut = useMutation({
     mutationFn: (id: string) => newArrivalsService.remove(id),
     onSuccess: () => { invalidate(); toast.success('Ingreso eliminado') },
+  })
+  const enabledMut = useMutation({
+    mutationFn: (v: boolean) => newArrivalsService.setEnabled(v),
+    onSuccess: (_d, v) => {
+      qc.invalidateQueries({ queryKey: ['new-arrivals', 'enabled'] })
+      qc.invalidateQueries({ queryKey: ['new-arrivals', 'active'] })
+      toast.success(v ? 'Anuncio activado' : 'Anuncio ocultado')
+    },
+    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : 'No se pudo cambiar'),
+  })
+
+  const toInput = (it: NewArrival): NewArrivalInput => ({
+    name: it.name, brand: it.brand ?? null, variant: it.variant ?? null, blurb: it.blurb ?? null,
+    imageUrl: it.imageUrl, eta: it.eta ?? null, productId: it.productId ?? null,
+    displayOrder: it.displayOrder, isActive: it.isActive,
+  })
+  const reorderMut = useMutation({
+    mutationFn: async ({ index, dir }: { index: number; dir: -1 | 1 }) => {
+      if (!items) return
+      const target = index + dir
+      if (target < 0 || target >= items.length) return
+      const a = items[index], b = items[target]
+      // Intercambia el orden de los dos vecinos
+      await newArrivalsService.update(a.id, { ...toInput(a), displayOrder: b.displayOrder })
+      await newArrivalsService.update(b.id, { ...toInput(b), displayOrder: a.displayOrder })
+    },
+    onSuccess: invalidate,
+    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : 'No se pudo reordenar'),
   })
 
   const openNew = () => { setEditing(null); setDraft({ ...EMPTY, displayOrder: (items?.length ?? 0) }) }
@@ -139,6 +172,25 @@ export default function NewArrivalsAdminPage() {
         </button>
       </div>
 
+      {/* Interruptor global del anuncio */}
+      <div className={cn('mb-5 flex items-center justify-between gap-4 rounded-2xl border p-4 transition-colors',
+        enabled ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-neutral-800 bg-obsidian-900')}>
+        <div>
+          <p className="text-sm font-medium text-white">Mostrar el anuncio en la tienda</p>
+          <p className="mt-0.5 text-xs text-neutral-500">
+            {enabled ? 'El carrusel está visible en el inicio.' : 'El carrusel está oculto para los clientes.'}
+          </p>
+        </div>
+        <button type="button" role="switch" aria-checked={enabled}
+          disabled={enabledMut.isPending}
+          onClick={() => enabledMut.mutate(!enabled)}
+          className={cn('relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60',
+            enabled ? 'bg-emerald-500' : 'bg-neutral-700')}>
+          <span className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform',
+            enabled ? 'translate-x-[22px]' : 'translate-x-0.5')} />
+        </button>
+      </div>
+
       {isLoading ? (
         <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-neutral-600" /></div>
       ) : !items || items.length === 0 ? (
@@ -149,11 +201,22 @@ export default function NewArrivalsAdminPage() {
         </div>
       ) : (
         <div className="space-y-3">
-          {items.map(it => (
+          {items.map((it, i) => (
             <div key={it.id}
               className={cn('flex items-center gap-4 rounded-2xl border border-neutral-800 bg-obsidian-900 p-3',
                 !it.isActive && 'opacity-60')}>
-              <GripVertical className="h-4 w-4 shrink-0 text-neutral-700" />
+              <div className="flex shrink-0 flex-col">
+                <button type="button" title="Subir" disabled={i === 0 || reorderMut.isPending}
+                  onClick={() => reorderMut.mutate({ index: i, dir: -1 })}
+                  className="text-neutral-600 transition-colors hover:text-white disabled:opacity-30">
+                  <ChevronUp className="h-4 w-4" />
+                </button>
+                <button type="button" title="Bajar" disabled={i === items.length - 1 || reorderMut.isPending}
+                  onClick={() => reorderMut.mutate({ index: i, dir: 1 })}
+                  className="text-neutral-600 transition-colors hover:text-white disabled:opacity-30">
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+              </div>
               <img src={it.imageUrl} alt={it.name} className="h-16 w-16 shrink-0 rounded-xl object-cover ring-1 ring-white/10" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

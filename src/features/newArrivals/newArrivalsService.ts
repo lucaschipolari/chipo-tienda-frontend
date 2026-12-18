@@ -35,4 +35,6 @@ export const newArrivalsService = {
   update: (id: string, data: NewArrivalInput) => httpClient.put<void>(`${BASE}/${id}`, { ...data, id }),
   toggle: (id: string, isActive: boolean) => httpClient.patch<void>(`${BASE}/${id}/status`, { isActive }),
   remove: (id: string) => httpClient.delete<void>(`${BASE}/${id}`),
+  getEnabled: () => httpClient.get<{ enabled: boolean }>(`${BASE}/enabled`),
+  setEnabled: (enabled: boolean) => httpClient.put<void>(`${BASE}/enabled`, { isActive: enabled }),
 }
