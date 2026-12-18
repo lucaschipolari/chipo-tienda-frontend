@@ -106,19 +106,22 @@ export function NewArrivalsHero() {
         {/* Controles del carrusel (solo con más de un ingreso) */}
         {multi && (
           <>
+            {/* Zona táctil amplia (h-24 w-14) para tolerar toques imprecisos en
+                mobile; el chevron queda chico y pegado al borde para no tapar el
+                texto. En desktop vuelve al botón circular compacto. */}
             <button
               type="button"
               aria-label="Anterior"
-              onClick={(e) => { e.preventDefault(); go(-1) }}
-              className="absolute left-0.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-colors hover:text-white sm:left-5 sm:h-10 sm:w-10 sm:bg-black/35 sm:text-white sm:ring-1 sm:ring-white/20 sm:backdrop-blur sm:drop-shadow-none sm:hover:bg-black/60"
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(-1) }}
+              className="absolute left-0 top-1/2 z-10 flex h-24 w-14 -translate-y-1/2 items-center justify-start pl-1 text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-colors hover:text-white sm:left-5 sm:h-10 sm:w-10 sm:justify-center sm:pl-0 sm:rounded-full sm:bg-black/35 sm:text-white sm:ring-1 sm:ring-white/20 sm:backdrop-blur sm:drop-shadow-none sm:hover:bg-black/60"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
               aria-label="Siguiente"
-              onClick={(e) => { e.preventDefault(); go(1) }}
-              className="absolute right-0.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-colors hover:text-white sm:right-5 sm:h-10 sm:w-10 sm:bg-black/35 sm:text-white sm:ring-1 sm:ring-white/20 sm:backdrop-blur sm:drop-shadow-none sm:hover:bg-black/60"
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(1) }}
+              className="absolute right-0 top-1/2 z-10 flex h-24 w-14 -translate-y-1/2 items-center justify-end pr-1 text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-colors hover:text-white sm:right-5 sm:h-10 sm:w-10 sm:justify-center sm:pr-0 sm:rounded-full sm:bg-black/35 sm:text-white sm:ring-1 sm:ring-white/20 sm:backdrop-blur sm:drop-shadow-none sm:hover:bg-black/60"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
