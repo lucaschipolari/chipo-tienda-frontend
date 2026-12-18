@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { ShoppingCart, Trash2, Plus, Minus, Tag, X, ShoppingBag } from 'lucide-react'
+import { ShoppingCart, Trash2, Plus, Minus, Tag, X, ShoppingBag, Copy, Check } from 'lucide-react'
 import { useState } from 'react'
 import { Drawer } from '@/components/ui/Drawer/Drawer'
 import { useUiStore } from '@/store/uiStore'
 import { useCartStore, selectCartItems, selectCartTotals } from '@/store/cartStore'
 import { couponsService } from '@/features/promotions/promotionsService'
 import { formatCurrency } from '@/utils/formatters/currency'
+import { formatCartAsText } from '@/features/cart/formatCartText'
 import { cn } from '@/utils/helpers/cn'
 
 // ─── Item del carrito ─────────────────────────────────────────────────────────
@@ -178,9 +179,30 @@ export function CartDrawer() {
   const closeCartDrawer = useUiStore((s) => s.closeCartDrawer)
   const items = useCartStore(selectCartItems)
   const totals = useCartStore(selectCartTotals)
+  const couponCode = useCartStore((s) => s.couponCode)
   const { removeItem, updateQuantity, clearCart } = useCartStore()
+  const [copied, setCopied] = useState(false)
 
   const isEmpty = items.length === 0
+
+  const handleCopyOrder = async () => {
+    const text = formatCartAsText(items, totals, couponCode)
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // Fallback para navegadores sin permiso de clipboard (o contexto no seguro)
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      try { document.execCommand('copy') } catch { /* no-op */ }
+      document.body.removeChild(ta)
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
 
   const footer = !isEmpty ? (
     <div className="w-full space-y-3">
@@ -216,6 +238,26 @@ export function CartDrawer() {
       >
         Ir al checkout
       </Link>
+
+      {/* Copiar pedido como texto (para pegar en un chat, sin checkout) */}
+      <button
+        onClick={handleCopyOrder}
+        className={cn(
+          'flex items-center justify-center gap-2 w-full py-2.5 rounded-2xl border text-sm font-medium transition-colors',
+          copied
+            ? 'border-green-500/40 bg-green-500/10 text-green-400'
+            : 'border-neutral-800 bg-obsidian-800 text-neutral-300 hover:text-white hover:bg-obsidian-700',
+        )}
+      >
+        {copied ? (
+          <><Check className="h-4 w-4" /> ¡Pedido copiado!</>
+        ) : (
+          <><Copy className="h-4 w-4" /> Copiar pedido</>
+        )}
+      </button>
+      <p className="text-center text-[11px] text-neutral-600">
+        Copiá tu pedido como texto para enviarlo por WhatsApp o donde quieras.
+      </p>
     </div>
   ) : undefined
 
